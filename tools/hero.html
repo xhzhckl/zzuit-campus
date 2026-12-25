@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>岚 · 造型测试</title>
+<style>body{margin:0;background:#354b68;font:600 14px system-ui;color:#fff}canvas{display:block;width:100%;height:auto}
+main{position:relative}section{display:grid;grid-template-columns:repeat(5,1fr);align-content:space-between;position:absolute;inset:46% 1.2% 1%;text-align:center;pointer-events:none;text-shadow:0 1px 5px #334761}
+button{display:block;margin:1rem auto;padding:.5rem 1.5rem;color:#fff;background:#546e90;border:1px solid #98b1ce;border-radius:2rem;cursor:pointer}</style>
+<script src="../vendor/three.min.js"></script><script src="../hero.js"></script><body><script>
+const scene=new THREE.Scene(), renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(1800,1000,false);
+const main=document.createElement('main');
+document.body.append(main);
+main.appendChild(renderer.domElement);
+const labels=document.createElement('section');
+main.appendChild(labels);
+for(const title of ['站立','步行','奔跑','加速','飞行','蓄力','释放','一阶','二阶','三阶']){
+  const span=document.createElement('span');span.textContent=title;labels.appendChild(span);
+}
+scene.background=new THREE.Color(0x849abc);
+const camera=new THREE.OrthographicCamera(-4.32,4.32,2.4,-2.4,.01,100);
+camera.position.set(0,1.5,12);
+camera.lookAt(0,0,0);
+const heroes=[];
+for(let i=0;i<10;i++){
+  const h=makeHero();
+  scene.add(h.root);
+  h.root.position.set((i%5-2)*1.69,i<5?.18:-2.18,0);
+  h.root.rotation.y=[0,Math.PI*.71,1.54,-.58,1.4,2.46,1.88,.3,-.32,2.94][i];
+  heroes.push(h);
+  const pad=new THREE.Mesh(new THREE.CircleGeometry(.4,40),new THREE.MeshBasicMaterial({color:0x7284ab}));
+  pad.position.copy(h.root.position);
+  pad.rotation.x=-Math.PI/2;
+  scene.add(pad);
+}
+let time=0,last=0,playing=true;
+function tick(dt){
+  time+=dt;
+  const beat=time%3.8, fill=Math.min(1,beat*.65);
+  for(let i=0;i<heroes.length;i++) {
+    const v=[0,1.6,5.1,8.1,5,0,0,0,0,0][i];
+    const charge=i===5?fill:i===6&&beat<2.15?fill:0;
+    const attack=i===6&&beat>=2.15?Math.max(0,1-(beat-2.15)/.68):0;
+    const powerUp=i>=7?Math.pow(Math.max(0,Math.sin(time*1.65+i)),2):0;
+    heroes[i].update(dt,{time,speed:Math.min(v/5.1,1),gaitSpeed:v,grounded:i!==4,
+      flying:i===4,charge,attack,powerUp,form:Math.max(0,i-6)});
+  }
+}
+for(let i=0;i<72;i++)tick(1/30);
+renderer.render(scene,camera);
+const control=document.createElement('button');control.textContent='暂停动作';
+document.body.append(control);
+control.onclick=()=>{playing=!playing;control.textContent=playing?'暂停动作':'继续播放'};
+function draw(now){
+  if(playing){
+    tick(Math.min(.05,(now-last)/1000));
+    renderer.render(scene,camera);
+  }
+  last=now;
+  requestAnimationFrame(draw);
+}
+if(!location.search)requestAnimationFrame(draw);
+if(location.search)document.body.textContent=renderer.domElement.toDataURL('image/jpeg',.94);
+</script></body></html>

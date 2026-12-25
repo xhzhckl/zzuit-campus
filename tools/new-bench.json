@@ -1,0 +1,260 @@
+{
+  "entry": "春日入卷.html",
+  "stats": {
+    "depth": 24,
+    "driver": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "big": [
+      [
+        "-",
+        9955,
+        26034,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        9946,
+        16824,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        9973,
+        14042,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        27456,
+        11520,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        27460,
+        11520,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        27311,
+        10620,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        27162,
+        9980,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        19485,
+        9276,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        27472,
+        8640,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "综合体育场",
+        12402,
+        7848,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        18308,
+        7596,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        26338,
+        6800,
+        "IcosahedronGeometry",
+        85
+      ],
+      [
+        "-",
+        19507,
+        6344,
+        "CylinderGeometry",
+        793
+      ],
+      [
+        "-",
+        27506,
+        5964,
+        "BoxGeometry",
+        497
+      ],
+      [
+        "-",
+        27507,
+        5472,
+        "DodecahedronGeometry",
+        152
+      ],
+      [
+        "-",
+        27452,
+        5460,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        27217,
+        5376,
+        "OctahedronGeometry",
+        672
+      ],
+      [
+        "-",
+        27327,
+        4624,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        27216,
+        4608,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "图书馆",
+        11738,
+        4428,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        9949,
+        4236,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "体育馆",
+        12528,
+        4020,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        27332,
+        3988,
+        "BufferGeometry",
+        1
+      ],
+      [
+        "-",
+        27317,
+        3780,
+        "BufferGeometry",
+        1
+      ]
+    ],
+    "textures": 32
+  },
+  "bench": {
+    "archive": {
+      "tri": 198991,
+      "calls": 268,
+      "near": 0.055,
+      "ms": 7.1,
+      "alt": 0.028,
+      "changed": 0,
+      "px": 518400
+    },
+    "gate": {
+      "tri": 194314,
+      "calls": 254,
+      "near": 0.23,
+      "ms": 6.9,
+      "alt": 0.09,
+      "changed": 0,
+      "px": 518400
+    },
+    "pond": {
+      "tri": 164416,
+      "calls": 164,
+      "near": 0.23,
+      "ms": 8.2,
+      "alt": 0.47,
+      "changed": 0,
+      "px": 518400
+    },
+    "overhead": {
+      "tri": 110513,
+      "calls": 151,
+      "near": 2.7,
+      "ms": 6.1,
+      "alt": 325,
+      "changed": 1633,
+      "px": 518400
+    },
+    "patches": [
+      {
+        "h": 100,
+        "name": "lake",
+        "changed": 0,
+        "samples": 42320,
+        "average": 0.01
+      },
+      {
+        "h": 100,
+        "name": "road",
+        "changed": 0,
+        "samples": 42320,
+        "average": 0.26
+      },
+      {
+        "h": 200,
+        "name": "lake",
+        "changed": 0,
+        "samples": 10580,
+        "average": 0.01
+      },
+      {
+        "h": 200,
+        "name": "road",
+        "changed": 0,
+        "samples": 10580,
+        "average": 0.14
+      },
+      {
+        "h": 325,
+        "name": "lake",
+        "changed": 0,
+        "samples": 3920,
+        "average": 0
+      },
+      {
+        "h": 325,
+        "name": "road",
+        "changed": 0,
+        "samples": 3920,
+        "average": 0.14
+      }
+    ]
+  }
+}

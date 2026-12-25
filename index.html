@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>春日入卷 · 郑州工业应用技术学院东校区</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0">
+ <defs>
+  <symbol id="openbook" viewBox="0 0 48 48">
+   <path d="M24 39Q16 32 3 34L3 12Q15 11 24 18Q32 11 45 12L45 34Q34 32 24 39Z" stroke-width="2.5" fill="#154c58" stroke="#ffe3a2"/>
+   <path d="M7 7Q18 8 22 16V33Q16 27 7 28M41 7Q30 8 26 16V33Q32 27 41 28" fill="#fff8dc"/>
+   <path d="M24 1L26 7L31 9L26 11L24 16L22 11L17 9L22 7Z" fill="#ffd265"/>
+  </symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22C8 17 4 13 4 9a8 8 0 1116 0c0 4-4 8-8 13Z"/><circle cx="12" cy="9" r="3"/></symbol>
+  <symbol id="mapSymbol" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3ZM8 3v15M16 6v15"/></symbol>
+  <symbol id="on" viewBox="0 0 24 24"><path d="m3 9 4 0 5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+  <symbol id="off" viewBox="0 0 24 24"><path d="m3 9 4 0 5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="helpSymbol" viewBox="0 0 24 24"><path d="M7 7.5a5 5 0 0110 0c0 4-5 4.3-5 8M12 20v.2" stroke-width="2.7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="diamond" viewBox="0 0 40 40"><path d="M20 2 36 20 20 38 4 20Z" fill="#153042" stroke="#ffd273" stroke-width="2"/><path d="M20 9 29 20 20 31 11 20Z" fill="#ffe280"/><path d="M20 9 29 20H11Z" fill="#fff8cc"/></symbol>
+  <symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+ </defs>
+</svg>
+<canvas id="game" tabindex="0" aria-label="春日入卷 3D 校园游戏"></canvas>
+<div id="shade"></div>
+<div id="pressure"></div>
+<main id="hud" hidden>
+ <div id="place">
+  <div id="badge"><svg id="placeIcon"><use href="#openbook"/></svg></div>
+  <div><div id="chapter">序章　·　春日入卷</div><h1 id="area">图书收藏室</h1></div>
+ </div>
+ <nav>
+  <button id="atlas" title="校园导览 M" class="campus"><svg><use href="#mapSymbol"/></svg></button>
+  <button id="sound" title="声音"><svg><use href="#on"/></svg></button>
+  <button id="fullscreen" title="全屏"><svg><use href="#expand"/></svg></button>
+  <button id="help" title="操作说明 H"><svg><use href="#helpSymbol"/></svg></button>
+ </nav>
+ <div id="aim" class="campus"></div>
+ <div id="task" class="room"><div>靠近校园模型</div><svg><use href="#diamond"/></svg><i></i></div>
+ <div id="notice" aria-live="polite"></div>
+ <div id="target" class="campus"><span></span></div>
+ <div hidden id="charge"><span></span><div><i></i></div></div>
+ <div id="level" class="campus"><div class="crest">岚</div><div><strong id="form">初始形态</strong><span id="mode">步行</span><div id="power"><i></i></div></div></div>
+ <div id="guide" class="desktop">
+  <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>　移动</span>
+  <span id="mouseGuide"><svg><use href="#mouse"/></svg></span>
+  <span class="campus"><kbd>F</kbd> 飞行</span><span class="campus"><kbd>Q</kbd> 爆气</span>
+  <span class="campus"><kbd>J</kbd> 风弹　<kbd>K</kbd> 蓄力</span>
+ </div>
+ <div id="touch">
+  <div id="stick"><div></div></div>
+  <div id="actions" class="campus">
+   <button data-key="KeyQ">爆气</button><button data-key="KeyF">飞行</button><button data-key="KeyC">降</button>
+   <button data-key="Space">升</button><button data-key="KeyK">光束</button><button data-key="KeyJ">风弹</button>
+  </div>
+ </div>
+</main>
+<div id="window" hidden>
+ <section>
+  <button id="close" aria-label="关闭">×</button>
+  <div id="manual">
+   <small>春日入卷　 /　 操作指南</small><h2>探索东校区</h2>
+   <p>走近藏书室中央的沙盘，跟随光点进入校园。按 M 去英才广场，沿石阶上山可到亭子。击中楼体会留下破口，持续攻击可以打穿墙面。</p>
+   <div class="rows">
+    <div><b>W A S D</b> 移动　 <b>Shift</b> 加速</div><div>窗口中拖动，桌面全屏时移动鼠标转向。Esc 释放鼠标，滚轮缩放</div>
+    <div><b>F</b> 起飞或降落　 <b>空格</b> 跳跃或上升　 <b>C</b> 下降</div>
+    <div>按住 <b>Q</b> 连续爆气升阶　 <b>1 / 2 / 3</b> 切换形态　 <b>0</b> 恢复初始形态</div>
+    <div><b>J / 单击</b> 风弹　 按住 <b>K / 右键</b> 蓄力，松开发射　 <b>R</b> 修复校园</div>
+    <div><b>M</b> 校园导览　 <b>B</b> 回到收藏室　 <b>H</b> 查看或关闭说明</div>
+   </div>
+   <p class="note">触屏可用左侧摇杆移动，在空白处滑动转向。进入校园后，按住爆气连续升阶，按住光束蓄力并松开发射。</p>
+   <div id="manualActions"><button id="fix" class="campus">修复校园</button><button id="back" class="campus">回收藏室</button><button id="resume">继续游戏</button></div>
+  </div>
+  <div id="mapView" hidden><small>郑州工业应用技术学院　 /　 东校区</small><h2>校园导览</h2>
+   <p>点选地名快速前往　 ·　 黄色箭头是你的当前位置</p>
+   <div id="plan"><canvas id="planArt" width="1200" height="1068"></canvas></div>
+  </div>
+ </section>
+</div>
+
+<div id="loading"><svg><use href="#openbook"/></svg><h2>春日入卷</h2><div id="status">正在布置藏书室…</div></div>
+<script>window.addEventListener("error",e=>{document.getElementById("status").textContent=e.message||"游戏资源读取失败，请检查本地文件。"})</script>
+<script src="vendor/three.min.js"></script>
+<script src="art.js"></script>
+<script src="hero.js"></script>
+<script src="audio.js"></script>
+<script src="landmarks.js"></script>
+<script src="secondary.js"></script>
+<script src="layout.js"></script>
+<script src="academy-wings.js"></script>
+<script src="academy-links.js"></script>
+<script src="south-courts.js"></script>
+<script src="terrain.js"></script>
+<script src="scenery.js"></script>
+<script src="garden.js"></script>
+<script src="landscape.js"></script>
+<script src="transit.js"></script>
+<script src="avenue.js"></script>
+<script src="detail.js"></script>
+<script src="crossings.js"></script>
+<script src="hill.js"></script>
+<script src="debris.js"></script>
+<script src="fracture.js"></script>
+<script src="campus.js"></script>
+<script src="room.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
